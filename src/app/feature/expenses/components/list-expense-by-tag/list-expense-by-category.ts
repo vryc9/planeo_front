@@ -44,6 +44,12 @@ export class ListExpenseByCategory {
     this.filteredGroups().reduce((sum, group) => sum + this.totalAmount(group.expenses), 0)
   );
 
+  protected readonly monthTotalWithoutSubscriptions = computed<number>(() =>
+    this.filteredGroups()
+      .filter(group => group.category.name.toLowerCase() !== 'Abonnement')
+      .reduce((sum, group) => sum + this.totalAmount(group.expenses), 0)
+  );
+
   selectMonth(month: string): void {
     this.manuallySelectedMonth.set(month);
   }

@@ -4,7 +4,7 @@ import { ExpenseAmountByCategoryEvents, ExpenseEvents, ExpensePerMountEvent, Sor
 import { withExpenseEventsHandler } from "./withExpenseFeature";
 import { withExpenseReducer } from "./withExpenseReducer";
 import { withExpenseComputed } from "./withExpenseComputed";
-import { ExpenseDTO } from "../../../types/generated";
+import { ExpenseDTO, ExpenseWeekDTO } from "../../../types/generated";
 import { ExpensePerMonView } from "../types/ExpensePerMonView";
 import { ExpensesByCategoryPerMonthDTO } from "../types/ExpensesByCategoryPerMonthDTO";
 import { ExpenseAmountByCategoryDTO } from "../../../types/generated/expense-amount-by-tag-dto";
@@ -19,12 +19,14 @@ export type ExpenseState = {
   expensePerMonth: ExpensePerMonView[],
   expenseAmountByCategory: ExpenseAmountByCategoryDTO[],
   activeTab: TabType
-  expensesByCategory: ExpensesByCategoryPerMonthDTO[]
+  expensesByCategory: ExpensesByCategoryPerMonthDTO[],
+  expenseWeeks: ExpenseWeekDTO | null;
 }
 
 export const initialExpenseState: ExpenseState = {
   expenses: [], sortBy: 'date', sortDirection: 'desc',
-  expensePerMonth: [], expenseAmountByCategory: [], activeTab: 'incoming', expensesByCategory: []
+  expensePerMonth: [], expenseAmountByCategory: [], activeTab: 'processed', expensesByCategory: [],
+  expenseWeeks: null
 };
 
 export type SortDirection = 'asc' | 'desc';
