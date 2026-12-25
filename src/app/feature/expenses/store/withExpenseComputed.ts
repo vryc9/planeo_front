@@ -83,6 +83,7 @@ export function withExpenseComputed() {
           processed: sortedProcessed(),
           recurring: sortedRecurring(),
           category: [],
+          week: [],
         };
         return map[activeTab()];
       });

@@ -9,7 +9,7 @@ import { ExpensePerMonView } from "../types/ExpensePerMonView";
 import { ExpensesByCategoryPerMonthDTO } from "../types/ExpensesByCategoryPerMonthDTO";
 import { ExpenseAmountByCategoryDTO } from "../../../types/generated/expense-amount-by-tag-dto";
 
-export type TabType = 'incoming' | 'recurring' | 'processed' | 'category';
+export type TabType = 'incoming' | 'recurring' | 'processed' | 'category' | 'week';
 
 
 export type ExpenseState = {

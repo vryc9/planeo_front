@@ -1,0 +1,44 @@
+<section class="detail">
+  <div class="detail-header">
+    <h2 class="detail-title">Dépenses de la semaine</h2>
+    <span class="detail-count">{{ week().expenseCount }}</span>
+  </div>
+
+  <div class="chart-scroll">
+    <div class="chart">
+      @for (bar of bars(); track bar.label) {
+      <div class="chart-day" [class.today]="bar.isToday">
+        <span class="chart-amount">{{ bar.amount }}</span>
+        <div class="chart-track">
+          <div class="chart-bar" [class.empty]="bar.isEmpty" [style.height.px]="bar.height"></div>
+        </div>
+        <span class="chart-label">{{ bar.label }}</span>
+      </div>
+      }
+    </div>
+  </div>
+
+  @for (day of dayGroups(); track day.date) {
+  <div class="day-group">
+    <div class="day-info">
+      <div class="day-weekday">{{ day.weekday }}</div>
+      <div class="day-number">{{ day.dayOfMonth }}</div>
+      <div class="day-total">{{ day.total }}</div>
+    </div>
+    <div class="day-expenses">
+      @for (expense of day.expenses; track expense.id) {
+      <div class="expense">
+        <span class="expense-icon"><mat-icon [fontIcon]="expense.category.icon" /></span>
+        <div class="expense-text">
+          <div class="expense-label">{{ expense.label }}</div>
+          <div class="expense-category">{{ expense.category.name }}</div>
+        </div>
+        <span class="expense-amount">−{{ formatEuro(expense.amount) }}</span>
+      </div>
+      }
+    </div>
+  </div>
+  } @empty {
+  <p class="empty-text">Aucune dépense cette semaine</p>
+  }
+</section>
