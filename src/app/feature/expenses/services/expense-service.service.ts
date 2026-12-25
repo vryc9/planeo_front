@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { ExpenseAmountByTagDTO, ExpenseCreateRequestDTO, ExpenseDTO, ExpensePerMonthDTO } from '../../../types/generated';
+import { ExpenseAmountByTagDTO, ExpenseCreateRequestDTO, ExpenseDTO, ExpensePerMonthDTO, ExpenseWeekDTO } from '../../../types/generated';
 import { ExpenseAmountByCategoryDTO } from '../../../types/generated/expense-amount-by-tag-dto';
 import { ExpensesByCategoryPerMonthDTO } from '../types/ExpensesByCategoryPerMonthDTO';
 
@@ -50,6 +50,10 @@ export class ExpenseService {
 
   getExpensesByCategory(): Observable<ExpensesByCategoryPerMonthDTO[]> {
     return this.http.get<ExpensesByCategoryPerMonthDTO[]>(`${this.baseUrl}/category/month`)
+  }
+
+   getExpensePerWeeks(): Observable<ExpenseWeekDTO> {
+    return this.http.get<ExpenseWeekDTO>(`${this.baseUrl}/week`);
   }
 
 }

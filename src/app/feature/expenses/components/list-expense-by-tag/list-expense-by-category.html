@@ -69,6 +69,11 @@
             <td class="center"></td>
             <td class="center amount-cell">{{ monthTotal() | currency : 'EUR' : 'symbol'}}</td>
           </tr>
+          <tr class="total-row secondary">
+            <td>Total hors abonnements</td>
+            <td class="center"></td>
+            <td class="center amount-cell">{{ monthTotalWithoutSubscriptions() | currency : 'EUR' : 'symbol'}}</td>
+          </tr>
         </tfoot>
       </table>
     </div>

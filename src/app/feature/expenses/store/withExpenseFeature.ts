@@ -1,12 +1,14 @@
 import { inject } from "@angular/core";
 import { signalStoreFeature, withProps } from "@ngrx/signals";
-import { Events, injectDispatch, withEventHandlers } from "@ngrx/signals/events";
+import { event, Events, injectDispatch, withEventHandlers } from "@ngrx/signals/events";
 import { ExpenseService } from "../services/expense-service.service";
-import { ExpenseAmountByCategoryEvents, ExpenseByCategoryEvents, ExpenseEvents, ExpensePerMountEvent, ExpenseTabEvents } from "./expenseEvents";
+import { ExpenseAmountByCategoryEvents, ExpenseByCategoryEvents, ExpenseEvents, ExpensePerMountEvent, ExpensePerWeek, ExpenseTabEvents } from "./expenseEvents";
 import { exhaustMap, filter, map, switchMap, tap } from "rxjs";
 import { mapResponse } from "@ngrx/operators";
 import { ToastEvents } from '../../../shared/toast/store/toastEvents';
 import { ConfirmDialogService } from "../../../shared/confirm-dialog/confirm-dialog.service";
+import { ErrorEvents } from "../../../shared/error/store/error-events";
+import { ErrorDetail } from "../../../shared/error/error";
 
 export function withExpenseEventsHandler() {
   return signalStoreFeature(
@@ -129,6 +131,17 @@ export function withExpenseEventsHandler() {
               )
             )
           ),
+          loadExpensePerWeek: events.on(ExpenseTabEvents.changeTab).pipe(
+            filter(({ payload: { tab } }) => tab === 'week'),
+            switchMap(_ =>
+              service.getExpensePerWeeks().pipe(
+                mapResponse({
+                  next: (expenseWeeks) => ExpensePerWeek.loadExpenseWeeksSuccess({ expenseWeeks }),
+                  error: (error: ErrorDetail) => ErrorEvents.error({ error }),
+                })
+              )
+            )
+          )
         };
       }
     )

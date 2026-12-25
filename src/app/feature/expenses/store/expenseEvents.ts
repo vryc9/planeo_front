@@ -1,7 +1,7 @@
 import { eventGroup } from "@ngrx/signals/events";
 import { type } from "@ngrx/signals";
 import { TabType } from "./expenseStore";
-import { ExpenseCreateRequestDTO, ExpenseDTO, ExpensePerMonthDTO } from "../../../types/generated";
+import { ExpenseCreateRequestDTO, ExpenseDTO, ExpensePerMonthDTO, ExpenseWeekDTO } from "../../../types/generated";
 import { emptyProps } from "@ngrx/store";
 import { ExpenseAmountByCategoryDTO } from "../../../types/generated/expense-amount-by-tag-dto";
 import { ExpensesByCategoryPerMonthDTO } from "../types/ExpensesByCategoryPerMonthDTO";
@@ -20,28 +20,28 @@ export const ExpenseEvents = eventGroup({
     deleteExpense: type<{ expense: ExpenseDTO }>(),
     deleteExpenseSuccess: type<void>(),
     deleteExpenseFailure: type<{ error: unknown }>(),
-    loadExpenseForLastMonths : type<void>(),
+    loadExpenseForLastMonths: type<void>(),
     loadExpenseForLastMonthsSuccess: type<{ expenses: ExpenseDTO[] }>(),
     loadExpenseForLastMonthsFailure: type<{ error: unknown }>(),
-    updateExpense : type<{expense : ExpenseDTO}>(),
+    updateExpense: type<{ expense: ExpenseDTO }>(),
     updateExpenseSuccess: type<{ expense: ExpenseDTO }>(),
     updateExpenseFailure: type<{ error: unknown }>(),
   },
 })
 
 export const ExpenseAmountByCategoryEvents = eventGroup({
-  source : "[Expense] Expenses amount amount by tags",
-  events : {
-    loadExpenseAmountByCategory : type<void>(),
+  source: "[Expense] Expenses amount amount by tags",
+  events: {
+    loadExpenseAmountByCategory: type<void>(),
     loadExpenseAmountByCategorySuccess: type<{ expenseAmountByCategory: ExpenseAmountByCategoryDTO[] }>(),
     loadExpenseAmountByCategoryFailure: type<{ error: unknown }>(),
   }
 })
 
 export const ExpenseByCategoryEvents = eventGroup({
-  source : "[Expense] Expenses amount by category",
-  events : {
-    loadExpenseByCategory : emptyProps(),
+  source: "[Expense] Expenses amount by category",
+  events: {
+    loadExpenseByCategory: emptyProps(),
     loadExpenseByCategorySuccess: type<{ expensesByCategory: ExpensesByCategoryPerMonthDTO[] }>(),
     loadExpenseByCategoryFailure: type<{ error: unknown }>(),
   }
@@ -57,15 +57,23 @@ export const ExpensePerMountEvent = eventGroup({
 })
 
 export const ExpenseTabEvents = eventGroup({
-  source : "[Expense] Changement de tab",
-  events : {
-    changeTab : type<{tab : TabType}>()
+  source: "[Expense] Changement de tab",
+  events: {
+    changeTab: type<{ tab: TabType }>()
   }
 })
 
 export const IncomeModal = eventGroup({
-  source : "[Expense] Modale d'entrée d'argent",
-  events : {
-    openIncomeModal : type<void>()
+  source: "[Expense] Modale d'entrée d'argent",
+  events: {
+    openIncomeModal: type<void>()
+  }
+})
+
+export const ExpensePerWeek = eventGroup({
+  source: '[Expense] Expense per week',
+  events: {
+    loadExpenseWeek: emptyProps(),
+    loadExpenseWeeksSuccess: type<{ expenseWeeks: ExpenseWeekDTO }>()
   }
 })
