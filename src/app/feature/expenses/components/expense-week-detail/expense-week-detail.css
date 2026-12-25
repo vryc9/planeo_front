@@ -1,0 +1,202 @@
+:host {
+  display: block;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.detail-count {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #e6fffa;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ── Daily chart ─────────────────────────────────────────── */
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 520px;
+}
+
+.chart-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 10px;
+}
+
+.chart-day.today {
+  background: #e6fffa;
+}
+
+.chart-amount {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chart-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+}
+
+.chart-bar {
+  width: 60%;
+  max-width: 44px;
+  border: 2px solid #4fd1c5;
+  border-radius: 6px;
+  background: rgba(79, 209, 197, 0.55);
+}
+
+.chart-bar.empty {
+  border-color: #e5e7eb;
+  background: #e5e7eb;
+}
+
+.chart-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.chart-day.today .chart-label {
+  color: #0f766e;
+}
+
+/* ── Expenses grouped by day ─────────────────────────────── */
+.day-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.day-info {
+  width: 76px;
+}
+
+.day-weekday {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.day-number {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.day-total {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.day-expenses {
+  display: grid;
+  flex: 1 1 260px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.expense {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8f9fa;
+}
+
+.expense-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.expense-icon mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.expense-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.expense-label,
+.expense-category {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-label {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.expense-category {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.expense-amount {
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.empty-text {
+  padding: 24px 0 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}

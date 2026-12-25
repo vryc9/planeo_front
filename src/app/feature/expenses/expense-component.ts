@@ -9,6 +9,8 @@ import { ExpenseTabEvents, IncomeModal } from './store/expenseEvents';
 import { debouncedSignal } from './utils/debounce';
 import { ExpenseDTO } from '../../types/generated';
 import { ListExpenseByCategory } from './components/list-expense-by-tag/list-expense-by-category';
+import { ExpenseWeek } from './components/expense-week/expense-week';
+import { EXPENSE_WEEK_MOCK } from './mocks/expense-week.mock';
 import { ModaleAccountComponent } from '../account/components/modale-account-component/modale-account-component';
 import { ModaleTransferComponent } from '../account/components/modale-transfer-component/modale-transfer-component';
 import { AccountStore } from '../account/store/accountStore';
@@ -20,7 +22,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 
 @Component({
   selector: 'app-expense-component',
-  imports: [ListExpenseComponent, ExpenseResumeComponent, ListExpenseByCategory],
+  imports: [ListExpenseComponent, ExpenseResumeComponent, ListExpenseByCategory, ExpenseWeek],
   providers: [InvitationCreateStore],
   templateUrl: './expense-component.html',
   styleUrl: './expense-component.scss',
@@ -38,6 +40,7 @@ export class ExpenseComponent {
 
 
   protected readonly onglet = this.store.activeTab;
+  protected readonly expenseWeek = EXPENSE_WEEK_MOCK;
   private readonly searchQuery: WritableSignal<string> = signal('');
   private readonly debouncedQuery: Signal<string> = debouncedSignal(this.searchQuery, SEARCH_DEBOUNCE_MS, '');
   protected readonly canDisplaySearchBar : Signal<boolean> = computed<boolean>(() => this.store.activeTab() !== 'category' && this.store.expenseDTOList().length > 0);

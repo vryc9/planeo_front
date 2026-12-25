@@ -59,6 +59,9 @@
       <button class="segment" [class.active]="store.activeTab() === 'category'" (click)="setTab('category')">Dépenses
         par
         catégories</button>
+      <button class="segment" [class.active]="store.activeTab() === 'week'" (click)="setTab('week')">Dépenses
+        par
+        semaines</button>
     </div>
 
     @if (canDisplaySearchBar()) {
@@ -75,6 +78,8 @@
 
     @if (onglet() === 'category') {
     <app-list-expense-by-category [expensesbyCategory]="store.expensesByCategoryList()" />
+    } @else if (onglet() === 'week') {
+    <app-expense-week [expenseWeek]="expenseWeek" />
     } @else {
     <app-list-expense-component [expenses]="filteredDTOExpenses()" [onglet]="onglet()" />
     }
