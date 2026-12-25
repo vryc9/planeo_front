@@ -1,7 +1,6 @@
 import { Component, computed, input, InputSignal, Signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { ExpenseDTO } from '../../../../types/generated';
-import { CurrentWeekDTO } from '../../types/ExpenseWeekDTO';
+import { CurrentWeekDTO, ExpenseDTO } from '../../../../types/generated';
 import { addDays, formatEuro, formatWeekday, parseLocalDate } from '../../utils/week-format';
 
 type DayBar = {
