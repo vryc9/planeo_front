@@ -25,7 +25,8 @@
   width: 100%;
   min-width: 0;
   height: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* ── Mobile top bar & drawer (hidden on desktop) ─────────── */
