@@ -1,5 +1,5 @@
 import { Component, computed, input, InputSignal, signal, Signal } from '@angular/core';
-import { ExpenseWeekDTO } from '../../types/ExpenseWeekDTO';
+import { ExpenseWeekDTO } from '../../../../types/generated';
 import {
   addDays,
   formatEuro,

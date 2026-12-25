@@ -1,5 +1,4 @@
-import { ExpenseStatus } from '../../../types/generated';
-import { ExpenseWeekDTO } from '../types/ExpenseWeekDTO';
+import { ExpenseStatus, ExpenseWeekDTO } from '../../../types/generated';
 
 // TODO: à supprimer une fois l'endpoint des dépenses par semaine branché.
 export const EXPENSE_WEEK_MOCK: ExpenseWeekDTO = {
